@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The St. Marys Project: A Story of Partnership and Betrayal</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111010'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='Georgia%2C serif' font-size='11' font-weight='700' fill='%23f7f3ed' letter-spacing='0.5'%3EXPL%3C/text%3E%3C/svg%3E">
+
+<!-- Open Graph / iMessage link preview -->
+<meta property="og:type"        content="article">
+<meta property="og:url"         content="https://jefftoronto76.github.io/st-marys-story">
+<meta property="og:title"       content="The St. Marys Project: A Story of Partnership and Betrayal">
+<meta property="og:description" content="A McDonald's, an Esso, and a Pet Valu. A 50/50 deal. And the paper trail the defendants wish had never existed.">
+<meta property="og:image"       content="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&h=630&fit=crop&crop=center">
+<meta property="og:image:width"  content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card"       content="summary_large_image">
+<meta name="twitter:image"      content="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&h=630&fit=crop&crop=center">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:   #111010;
+    --near:    #1e1c1c;
+    --body:    #2a2726;
+    --mid:     #4a4644;
+    --rule:    #c8b89a;
+    --accent:  #8b3a1a;
+    --bg:      #f7f3ed;
+    --bg2:     #f0ebe1;
+    --border:  #d8cfc0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--body);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 1.85;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    padding: 1rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .mono {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+  .masthead-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    margin: 0 2rem;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 7rem 2rem 5rem;
+    border-bottom: 2px solid var(--black);
+  }
+  .hero-kicker {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: up 0.7s ease 0.1s forwards;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--black);
+    letter-spacing: -0.01em;
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: up 0.8s ease 0.25s forwards;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+  }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    color: var(--near);
+    max-width: 620px;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: up 0.8s ease 0.4s forwards;
+  }
+  .hero-byline {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    opacity: 0;
+    animation: up 0.8s ease 0.55s forwards;
+    border-top: 1px solid var(--border);
+    padding-top: 1.4rem;
+  }
+
+  /* ── LAYOUT ── */
+  .content {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 2rem 8rem;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 5rem 0 0;
+    border-top: 1px solid var(--border);
+    margin-top: 5rem;
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .section:first-child { margin-top: 0; border-top: none; padding-top: 5rem; }
+  .section.visible { opacity: 1; transform: none; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+    font-weight: 600;
+    color: var(--black);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+  }
+  h2 em { font-style: italic; font-weight: 400; }
+
+  p {
+    color: var(--body);
+    margin-bottom: 1.4rem;
+    font-size: 1.05rem;
+  }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── BULLET LIST ── */
+  .bullet-list {
+    margin: 2rem 0;
+    border: 1px solid var(--border);
+  }
+  .bullet-item {
+    padding: 1.5rem 1.8rem;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.2rem;
+    align-items: start;
+  }
+  .bullet-item:last-child { border-bottom: none; }
+  .bullet-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--black);
+    border-radius: 50%;
+    margin-top: 0.75rem;
+    flex-shrink: 0;
+  }
+  .bullet-item p { margin: 0; }
+  .bullet-item strong {
+    font-weight: 600;
+    color: var(--black);
+    display: block;
+    margin-bottom: 0.2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: normal;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: var(--bg2);
+    border-left: 3px solid var(--black);
+    padding: 1.6rem 2rem;
+    margin: 2.5rem 0;
+  }
+  .callout p { margin: 0; color: var(--near); }
+  .callout-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.7rem;
+  }
+
+  /* ── WARNING BOX ── */
+  .warning {
+    border: 1px solid var(--black);
+    padding: 1.8rem 2rem;
+    margin: 2.5rem 0;
+  }
+  .warning-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .warning-label::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .warning p { margin: 0; }
+
+  /* ── STAT BLOCK ── */
+  .stat-block {
+    text-align: center;
+    padding: 4rem 2rem;
+    border-top: 2px solid var(--black);
+    border-bottom: 2px solid var(--black);
+    margin: 3rem 0;
+  }
+  .stat-label { margin-bottom: 0.5rem; }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 9vw, 6rem);
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .stat-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--near);
+    margin-bottom: 1.5rem;
+  }
+  .stat-note {
+    font-size: 0.88rem;
+    color: var(--mid);
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 3rem;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  @keyframes up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <span class="mono">XPL Construction · Case Record</span>
+  <span class="masthead-rule"></span>
+  <span class="mono">St. Marys, Ontario</span>
+</header>
+
+<div class="hero">
+  <p class="hero-kicker">A Story of Partnership and Betrayal</p>
+  <h1>The St. Marys <em>Project</em></h1>
+  <p class="hero-sub">A McDonald's, an Esso, and a Pet Valu. A 50/50 deal. And the paper trail the defendants wish had never existed.</p>
+  <p class="hero-byline">Verg Construction &nbsp;·&nbsp; XPL Construction &nbsp;·&nbsp; Yao Zhang &nbsp;·&nbsp; St. Marys, Ontario</p>
+</div>
+
+<main class="content">
+
+  <section class="section">
+    <p class="section-label">Part One</p>
+    <h2>The Handshake <em>and the Promise</em></h2>
+    <p>In early 2021, Anthony Vergalito (Verg Construction) approached Chris with a 50/50 partnership proposal for a major project in St. Marys involving a McDonald's, Esso, and Pet Valu. Anthony's pitch was simple: by splitting costs and profits right down the middle, they could submit a low bid and make a "significant amount of profit" together. Based on their long history, Chris and Thai (XPL) stepped in as Co-General Contractors.</p>
+  </section>
+
+  <section class="section">
+    <p class="section-label">Part Two</p>
+    <h2>The <em>Secret</em> Success</h2>
+    <p>For months, XPL was the engine driving the project. While the defendants now claim XPL was just a small subcontractor with a $239k contract, their own records tell a different story:</p>
+    <div class="bullet-list">
+      <div class="bullet-item">
+        <span class="bullet-dot"></span>
+        <p><strong>The Bank Knew</strong>The owner, Yao Zhang, used Chris and Thai's professional résumés to convince his bank to fund the project.</p>
+      </div>
+      <div class="bullet-item">
+        <span class="bullet-dot"></span>
+        <p><strong>The Industry Knew</strong>Anthony Vergalito wrote to third parties describing XPL as a "GC working under my umbrella" to handle coordination, safety, and the schedule.</p>
+      </div>
+      <div class="bullet-item">
+        <span class="bullet-dot"></span>
+        <p><strong>The Work was Done</strong>XPL fronted hundreds of thousands of dollars for materials and labor, "filling the gaps" when other trades couldn't keep up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-label">Part Three</p>
+    <h2>The <em>"Nightmare"</em> Paper Trail</h2>
+    <p>The defendants claim they "lost" the contracts or that no partnership existed, but they are caught in their own web:</p>
+
+    <div class="callout">
+      <p class="callout-label">The "One-Page" Proof</p>
+      <p>While Anthony refused to give XPL a hard copy of the joint venture agreement, a photo was taken of the contract on his computer — proving it exists.</p>
+    </div>
+
+    <div class="warning">
+      <p class="warning-label">Smoking Gun — The "X-Builds" Scheme</p>
+      <p>In January 2022, after terminating XPL, Anthony and Yao Zhang texted Thai, asking him to create a brand new company (X-Builds) so they could pay him "under the table". Thai refused because it felt like fraud. This text is a "smoking gun" because it proves they knew they owed the money.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-label">Part Four</p>
+    <h2>Real Risks: <em>What to Watch Out For</em></h2>
+    <p>Even with a strong case, the legal process has challenges:</p>
+    <div class="bullet-list">
+      <div class="bullet-item">
+        <span class="bullet-dot"></span>
+        <p><strong>The "Credibility" Smear</strong>Because they are losing on the documents, the defendants are attacking Chris's character. They are using his unrelated past to try to paint him as "untrustworthy" to the judge.</p>
+      </div>
+      <div class="bullet-item">
+        <span class="bullet-dot"></span>
+        <p><strong>The "Missing" Documentation</strong>XPL stopped issuing some regular invoices because Anthony told them funds weren't available. The defense is now using that "informality" to argue that XPL's $530k in extras are "unsubstantiated" or were never authorized.</p>
+      </div>
+      <div class="bullet-item">
+        <span class="bullet-dot"></span>
+        <p><strong>Counterclaims for "Deficiencies"</strong>To avoid paying, the defendants claim XPL's work was poor and delayed the project. They are seeking $275,000 in "back-charges" to offset what they owe XPL.</p>
+      </div>
+      <div class="bullet-item">
+        <span class="bullet-dot"></span>
+        <p><strong>Legal Endurance</strong>The defendants may try to drag the case out, hoping the financial and emotional weight of the lawsuit wears XPL down before it reaches the finish line.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-label">Part Five</p>
+    <h2>Why XPL <em>Is Winning</em></h2>
+
+    <div class="stat-block">
+      <p class="mono stat-label">Lien Preserved by Court Order — Justice Nicholson</p>
+      <div class="stat-number">$699,535.02</div>
+      <p class="stat-desc">Security preserved on the St. Marys property</p>
+      <p class="stat-note mono">The defendants already tried to have the lien thrown out, but they failed. Justice Nicholson noted "credibility issues" with Anthony Vergalito's version of events and preserved the lien in full.</p>
+    </div>
+
+    <p>The McDonald's is open because of Chris and Thai — now, the paper trail is going to ensure they finally get paid for it.</p>
+  </section>
+
+</main>
+
+<footer>
+  XPL Construction &nbsp;·&nbsp; St. Marys, Ontario &nbsp;·&nbsp; Case Documentation
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.section').forEach(s => io.observe(s));
+</script>
+</body>
+</html>
